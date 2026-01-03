@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Online Book Store</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background-color: #f5f0e6;
+            color: #4b3f35;
+        }
+
+        /* HEADER */
+        header {
+            background-color: #e6d5b8;
+            padding: 15px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 5px 0;
+        }
+
+        nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+            color: #4b3f35;
+        }
+
+        nav a:hover {
+            color: #8b5e3c;
+        }
+
+        /* LAYOUT */
+        .container {
+            display: flex;
+            min-height: 85vh;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 20%;
+            background-color: #efe4d2;
+            padding: 20px;
+        }
+
+        .sidebar h3 {
+            border-bottom: 2px solid #c2a878;
+            padding-bottom: 5px;
+        }
+
+        .sidebar button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: none;
+            background-color: #d8c3a5;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .sidebar button:hover {
+            background-color: #c2a878;
+        }
+
+        /* CONTENT */
+        .content {
+            width: 80%;
+            padding: 25px;
+        }
+
+        .book {
+            background-color: #fffaf3;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .book h4 {
+            margin: 5px 0;
+        }
+
+        .price {
+            font-weight: bold;
+            color: #8b5e3c;
+        }
+
+        footer {
+            background-color: #e6d5b8;
+            text-align: center;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Online Book Store</h1>
+    <p>RVR & JC College of Engineering</p>
+    <nav>
+        <a href="#" onclick="loadHome()">Home</a>
+        <a href="#" onclick="loadLogin()">Login</a>
+        <a href="#" onclick="loadRegister()">Register</a>
+        <a href="#" onclick="loadCart()">Cart</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h3>Departments</h3>
+        <button onclick="loadCSBS()">CSBS</button>
+        <button onclick="loadCSE()">CSE</button>
+        <button onclick="loadECE()">ECE</button>
+        <button onclick="loadMECH()">MECH</button>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="content" id="content">
+        <h2>Welcome to Online Book Store</h2>
+        <p>
+            This online bookstore provides engineering textbooks for various
+            departments. Students can browse, compare prices, and select books
+            easily.
+        </p>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 Online Book Store
+</footer>
+
+<script>
+function loadHome() {
+    content.innerHTML = `
+        <h2>Welcome to Online Book Store</h2>
+        <p>Select a department to explore available books.</p>`;
+}
+
+function loadLogin() {
+    content.innerHTML = `
+        <h2>Login</h2>
+        Username:<br><input type="text"><br><br>
+        Password:<br><input type="password">`;
+}
+
+function loadRegister() {
+    content.innerHTML = `
+        <h2>Registration</h2>
+        Name:<br><input type="text"><br><br>
+        Email:<br><input type="email">`;
+}
+
+function loadCart() {
+    content.innerHTML = `
+        <h2>Cart</h2>
+        <p>Your selected books will appear here.</p>`;
+}
+
+function loadCSBS() {
+    content.innerHTML = `
+        <h2>CSBS Books</h2>
+
+        <div class="book">
+            <h4>Business Analytics</h4>
+            <p>Author: R. Sharda</p>
+            <p class="price">₹ 520</p>
+        </div>
+
+        <div class="book">
+            <h4>Python for Data Science</h4>
+            <p>Author: Wes McKinney</p>
+            <p class="price">₹ 650</p>
+        </div>
+
+        <div class="book">
+            <h4>Database Management Systems</h4>
+            <p>Author: Korth</p>
+            <p class="price">₹ 720</p>
+        </div>`;
+}
+
+function loadCSE() {
+    content.innerHTML = `
+        <h2>CSE Books</h2>
+
+        <div class="book">
+            <h4>Data Structures</h4>
+            <p>Author: Mark Allen Weiss</p>
+            <p class="price">₹ 680</p>
+        </div>
+
+        <div class="book">
+            <h4>Operating Systems</h4>
+            <p>Author: Silberschatz</p>
+            <p class="price">₹ 750</p>
+        </div>`;
+}
+
+function loadECE() {
+    content.innerHTML = `
+        <h2>ECE Books</h2>
+
+        <div class="book">
+            <h4>Digital Electronics</h4>
+            <p>Author: Morris Mano</p>
+            <p class="price">₹ 590</p>
+        </div>
+
+        <div class="book">
+            <h4>Signals & Systems</h4>
+            <p>Author: Oppenheim</p>
+            <p class="price">₹ 710</p>
+        </div>`;
+}
+
+function loadMECH() {
+    content.innerHTML = `
+        <h2>MECH Books</h2>
+
+        <div class="book">
+            <h4>Thermodynamics</h4>
+            <p>Author: Cengel</p>
+            <p class="price">₹ 640</p>
+        </div>
+
+        <div class="book">
+            <h4>Machine Design</h4>
+            <p>Author: Bhandari</p>
+            <p class="price">₹ 780</p>
+        </div>`;
+}
+</script>
+
+</body>
+</html>
